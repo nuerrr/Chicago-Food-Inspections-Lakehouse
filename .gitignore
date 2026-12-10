@@ -22,3 +22,12 @@ __pycache__/
 .env.*
 .DS_Store
 Thumbs.db
+
+# Submission reports, screenshots, and local connection settings
+/Chicago_Food_Inspections_Report.docx
+/Chicago_Food_Inspections_Report.pdf
+/screenshots/
+*.pem
+*.key
+*.pfx
+.databrickscfg

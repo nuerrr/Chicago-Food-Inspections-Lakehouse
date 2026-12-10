@@ -32,7 +32,7 @@ The independent full-export counts were 165,527 Pass, 61,535 Fail and 47,284 Pas
 python .\scripts\profile_snapshot.py ..\export.csv
 ```
 
-## What was tested
+## What was tested before the Databricks run
 
 | Check | Status |
 | --- | --- |
@@ -42,6 +42,6 @@ python .\scripts\profile_snapshot.py ..\export.csv
 | Local Spark 3.5.7 transformations | Synthetic rows checked Silver rejects, duplicate ranking, normalization, ANSI-safe date conversions, quoted multiline CSV parsing, and Gold KPI/violation logic. The scratch test supplied SQL literal rows in place of a Python worker and used temporary views in place of managed Delta writes. |
 | Local Spark Parquet reads and queries | Compared full row contents and Q1–Q3 results against Snappy and Gzip fixtures written with PyArrow. Verified the local formatted plan contains a Q2 year partition filter and checked result parity for both optimization experiments. |
 | Local Spark output writes | The Windows scratch Spark runtime lacked Hadoop's native Windows helpers. Validation of the notebooks' own Parquet writes remains pending on Serverless. |
-| Databricks execution | Pending. This includes full dataset conversion and timings, managed Delta writes and operations, replay and constraint evidence, Gold table confirmation, optimization plans and timing evidence, and screenshots. |
+| Databricks execution | Completed subsequently. See [verified results](VERIFIED_RESULTS.md) for the workspace measurements and the separately delivered report for the evidence. |
 
-The independent source findings above use actual local data. The report's Databricks-specific values remain blank until the workspace produces evidence.
+The independent source findings above use actual local data. The separate report uses the subsequent Databricks results for its benchmark and pipeline evidence.

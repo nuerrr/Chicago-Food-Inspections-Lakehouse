@@ -68,9 +68,11 @@ Use a fresh project `SCHEMA` for a different export, a different subset, or chan
 
 The notebooks target Unity Catalog, Spark Connect-compatible DataFrame operations, and Delta SQL. They use the default Serverless environment with built-in libraries. The CSV is uploaded from Windows because Free Edition limits outbound domains. Data and generated Parquet stay in a volume, and Delta data stays in managed tables. The format and optimization comparisons require no manual cache or Spark configuration. Take screenshots through notebook outputs or Query Profile if available. [Free Edition limits](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations) · [Serverless limits](https://docs.databricks.com/aws/en/compute/serverless/limitations) · [Delta selective overwrite](https://docs.databricks.com/aws/en/delta/selective-overwrite) · [Delta constraints](https://docs.databricks.com/aws/en/tables/constraints) · [Delta history](https://docs.databricks.com/aws/en/tables/history) · [Spark SQL hints](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-hints)
 
-## 5. Validation and submission
+## 5. Verified Serverless results and submission
 
-The existing CSV was scanned locally with Python's CSV parser and hashed without changing it. The [validation notes](docs/LOCAL_VALIDATION.md) distinguish checked input facts and local code checks from results that require your Databricks run. Keep screenshots, profiles and downloads under the ignored `evidence/` and `data/` folders as applicable. Include the completed report through the assignment's submission channel and keep the Git repository limited to source, configuration and documentation.
+The December 10, 2026 Databricks Serverless run used Spark 4.2.0. Bronze and Silver each reconciled to 319,688 inspections, and the batch 2 replay preserved both table contents. Partitioned Snappy used 109.287 MiB versus 341.34 MiB for the CSV. The three CSV-to-Parquet query medians improved, while the isolated year-pruning experiment increased from 0.748 s to 2.041 s. The four-row broadcast lookup reduced the median from 0.579 s to 0.520 s. The [verified results](docs/VERIFIED_RESULTS.md) include benchmark values, Delta results and the three Gold findings.
+
+The local [validation notes](docs/LOCAL_VALIDATION.md) document the earlier source and fixture checks. The editable report and PDF are submitted separately from Git. Keep raw data, generated tables, execution screenshots and reports outside the tracked tree. The proposed GitHub repository is under the owner `nuerrr` with the name `Chicago_Food_Inspections_Lakehouse`.
 
 ```powershell
 git status --short

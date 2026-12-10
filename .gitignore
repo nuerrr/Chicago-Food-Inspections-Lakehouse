@@ -1,0 +1,24 @@
+# Snapshots, data exports, and produced lakehouse data
+/data/
+/downloads/
+/artifacts/
+/evidence/
+*.csv
+*.csv.gz
+*.parquet
+*.parquet.*
+*.delta
+_delta_log/
+*.crc
+_SUCCESS
+
+# Local environment and editor files
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.databricks/
+.env
+.env.*
+.DS_Store
+Thumbs.db

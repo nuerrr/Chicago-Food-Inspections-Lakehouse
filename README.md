@@ -72,7 +72,7 @@ The notebooks target Unity Catalog, Spark Connect-compatible DataFrame operation
 
 The December 10, 2026 Databricks Serverless run used Spark 4.2.0. Bronze and Silver each reconciled to 319,688 inspections, and the batch 2 replay preserved both table contents. Partitioned Snappy used 109.287 MiB versus 341.34 MiB for the CSV. The three CSV-to-Parquet query medians improved, while the isolated year-pruning experiment increased from 0.748 s to 2.041 s. The four-row broadcast lookup reduced the median from 0.579 s to 0.520 s. The [verified results](docs/VERIFIED_RESULTS.md) include benchmark values, Delta results and the three Gold findings.
 
-The local [validation notes](docs/LOCAL_VALIDATION.md) document the earlier source and fixture checks. The editable report and PDF are submitted separately from Git. Keep raw data, generated tables, execution screenshots and reports outside the tracked tree. The proposed GitHub repository is under the owner `nuerrr` with the name `Chicago_Food_Inspections_Lakehouse`.
+The local [validation notes](docs/LOCAL_VALIDATION.md) document the earlier source and fixture checks. The editable report and PDF are submitted separately from Git. Keep raw data, generated tables, execution screenshots and reports outside the tracked tree. GitHub repository [nuerrr/Chicago-Food-Inspections-Lakehouse](https://github.com/nuerrr/Chicago-Food-Inspections-Lakehouse).
 
 ```powershell
 git status --short
